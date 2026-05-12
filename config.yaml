@@ -1,0 +1,54 @@
+project:
+  name: "My Project"
+  timezone: "America/New_York"
+  lead_slack_id: "U0123456789"        # Slack user ID of project lead
+  slack_alert_channel: "#project-alerts"
+
+schedule:
+  daily_scan: "0 8 * * 1-5"           # 8:00 AM weekdays
+  meeting_brief: "30 7 * * 1-5"       # 7:30 AM weekdays
+
+connectors:
+  github:
+    enabled: true
+    repo: "org/repo-name"              # e.g. "acme/backend"
+    stale_pr_days: 3
+
+  jira:
+    enabled: true
+    server: "https://your-company.atlassian.net"
+    project_key: "PROJ"
+    overdue_threshold_days: 1
+
+  slack:
+    enabled: true
+    channels:
+      - "#engineering"
+      - "#product"
+    lookback_hours: 24
+    unanswered_threshold_hours: 4
+
+  google_calendar:
+    enabled: true
+    calendar_id: "primary"
+    lookahead_hours: 24
+
+  notion:
+    enabled: true
+    database_id: "your-notion-database-id"
+    lookback_hours: 48
+
+  gmail:
+    enabled: true
+    labels:
+      - "INBOX"
+    lookback_hours: 24
+
+ai:
+  model: "claude-sonnet-4-6"
+  max_tokens: 4096
+
+reports:
+  output_dir: "./output"
+  send_to_slack: true
+  dry_run: true                        # Set false to actually send messages / create tickets
