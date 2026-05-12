@@ -1,4 +1,6 @@
 # Project Command Center
+<img width="1672" height="842" alt="image" src="https://github.com/user-attachments/assets/aa67c076-23d6-44e7-8bde-d7a4bef3dd82" />
+
 
 An AI agent that monitors your project across tools and automatically keeps everything moving. It reads from GitHub, Jira, Slack, Google Calendar, Notion, and Gmail — then uses Claude to detect blockers, summarize progress, send follow-up reminders, prepare meeting briefs, and escalate risks.
 
